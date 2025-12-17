@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day13 · 靠近理想自我 </title>
+    <!-- 字体引入 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 核心配色体系（保持原调性） */
+        :root {
+            --primary-green: #2D9D5C;
+            --light-green: #36B86B;
+            --dark-green: #1E7D46;
+            --hover-green: #239153;
+            --bg-dark-1: #090A0F;
+            --bg-dark-2: #1B2735;
+            --bg-content: rgba(10,10,10,0.95);
+            --bg-card: rgba(26,26,26,0.9);
+            --text-primary: #F5F5F5;
+            --text-secondary: #AAAAAA;
+            --text-highlight: #36B86B;
+            --border-green: rgba(45,157,92,0.6);
+            --shadow-green: rgba(45,157,92,0.4);
+            --shadow-dark: rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 星空背景（保留原动态效果） */
+        .starry-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, var(--bg-dark-2) 0%, var(--bg-dark-1) 100%);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .nebula {
+            position: absolute;
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 157, 92, 0.1) 0%, rgba(45, 157, 92, 0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 20%;
+            left: 10%;
+            animation: nebulaFloat 60s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        .nebula:nth-child(2) {
+            width: 600px;
+            height: 500px;
+            top: 40%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(100, 180, 255, 0.08) 0%, rgba(100, 180, 255, 0) 70%);
+            animation-delay: 10s;
+            animation-duration: 70s;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            animation: twinkle linear infinite, float 25s linear infinite alternate;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            border-radius: 50%;
+            animation: shooting 3s linear infinite;
+            opacity: 0;
+            top: 20%;
+            left: -100px;
+        }
+
+        body {
+            color: var(--text-primary);
+            background-color: transparent;
+            line-height: 1.7;
+        }
+
+        /* 容器布局（保持原结构） */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px 0;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary-green), var(--light-green), var(--primary-green));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 25px var(--shadow-green);
+            animation: gradientShift 3s ease infinite, pulse 2s infinite alternate;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            font-size: 22px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* 视频核心容器（保留样式） */
+        .video-wrapper {
+            background: var(--bg-content);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 0 40px var(--shadow-green), 0 10px 30px var(--shadow-dark);
+            border: 3px solid var(--border-green);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232d9d5c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 固定比例 */
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* 任务说明区域（适配Day13内容） */
+        .task-description {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 5px solid var(--primary-green);
+            box-shadow: 0 0 30px var(--shadow-dark), 0 0 15px var(--shadow-green);
+        }
+
+        .task-description h3 {
+            font-size: 28px;
+            color: var(--light-green);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .task-description .core-intro {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.8;
+            padding: 20px;
+            background: rgba(45, 157, 92, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--light-green);
+        }
+
+        .task-description h4 {
+            font-size: 24px;
+            color: var(--light-green);
+            margin: 40px 0 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-description h4::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background: var(--light-green);
+            border-radius: 4px;
+        }
+
+        /* 任务卡片样式优化 */
+        .task-card {
+            background: rgba(45, 157, 92, 0.08);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid var(--light-green);
+        }
+
+        .task-card .task-title {
+            font-size: 20px;
+            color: var(--light-green);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .task-card ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .task-card li {
+            margin: 10px 0;
+            font-size: 17px;
+        }
+
+        .task-card .note {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(45, 157, 92, 0.2);
+        }
+
+        /* 表单样式 */
+        .form-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(10,10,10,0.5);
+            border-radius: 8px;
+        }
+
+        .form-section p {
+            margin: 15px 0;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .form-section .fill-blank {
+            display: inline-block;
+            width: 200px;
+            height: 24px;
+            margin: 0 8px;
+            border-bottom: 2px solid var(--light-green);
+            vertical-align: middle;
+        }
+
+        .form-section .short-input {
+            width: 300px;
+        }
+
+        /* 冥想步骤样式 */
+        .meditation-steps {
+            margin: 15px 0;
+            padding: 20px;
+            background: rgba(10,10,10,0.4);
+            border-radius: 8px;
+            border-left: 3px solid var(--light-green);
+        }
+
+        .meditation-steps strong {
+            color: var(--light-green);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .meditation-steps ol {
+            margin-left: 20px;
+        }
+
+        .meditation-steps ol li {
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        .meditation-steps ol li ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .meditation-steps ol li ul li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .meditation-steps .target-note {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(45, 157, 92, 0.05);
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* 反思问题样式 */
+        .review-questions {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(10,10,10,0.3);
+            border-radius: 8px;
+            border-left: 3px solid var(--border-green);
+        }
+
+        .review-questions strong {
+            color: var(--light-green);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .review-questions p {
+            margin: 10px 0;
+            padding-left: 10px;
+            border-left: 2px solid var(--border-green);
+            font-size: 17px;
+        }
+
+        /* 原则提示样式 */
+        .principle-note {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 165, 0, 0.08);
+            border-radius: 8px;
+            border-left: 4px solid #FFA500;
+        }
+
+        .principle-note strong {
+            color: #FFA500;
+            font-size: 18px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* 操作按钮区域（保持原交互） */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 20px var(--shadow-green), 0 4px 10px var(--shadow-dark);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--hover-green) 100%);
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 0 40px rgba(45, 157, 92, 0.7), 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            color: var(--text-secondary);
+            box-shadow: 0 0 15px rgba(0,0,0,0.4), 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid #444;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #2D2D2D 0%, #3F3F3F 100%);
+            color: #FFFFFF;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7), 0 8px 20px rgba(0,0,0,0.3);
+            border-color: #555;
+        }
+
+        /* 底部信息 */
+        .footer-note {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-green);
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .footer-note strong {
+            color: var(--light-green);
+            font-weight: 700;
+        }
+
+        /* 导航链接样式 */
+        .home-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .home-link:hover {
+            color: var(--light-green);
+            transform: translateX(-5px);
+        }
+
+        .home-link i {
+            margin-right: 8px;
+        }
+
+        /* 动画定义（全部保留） */
+        @keyframes nebulaFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(20px, -20px) rotate(15deg); }
+        }
+
+        @keyframes shooting {
+            0% { 
+                transform: translateX(0) rotate(10deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateX(2000px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 25px rgba(45, 157, 92, 0.6); }
+            to { text-shadow: 0 0 45px rgba(45, 157, 92, 0.9); }
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+
+        /* 响应式适配（全尺寸兼容） */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 32px;
+                letter-spacing: 2px;
+            }
+
+            .page-subtitle {
+                font-size: 18px;
+                padding: 0 10px;
+            }
+
+            .video-wrapper {
+                padding: 15px;
+                margin-bottom: 40px;
+            }
+
+            .task-description {
+                padding: 25px;
+                margin-bottom: 40px;
+            }
+
+            .task-description h3 {
+                font-size: 24px;
+            }
+
+            .task-description h4 {
+                font-size: 20px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+
+            .form-section .fill-blank {
+                width: 150px;
+            }
+
+            .form-section .short-input {
+                width: 200px;
+            }
+
+            .meditation-steps {
+                padding: 15px;
+            }
+
+            .review-questions {
+                padding: 15px;
+            }
+
+            .action-buttons {
+                gap: 20px;
+            }
+
+            .btn {
+                padding: 14px 30px;
+                font-size: 15px;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-title {
+                font-size: 26px;
+            }
+
+            .task-description {
+                padding: 20px 15px;
+            }
+
+            .task-card {
+                padding: 15px;
+            }
+
+            .form-section .fill-blank {
+                width: 120px;
+            }
+
+            .form-section .short-input {
+                width: 180px;
+            }
+
+            .meditation-steps ol li {
+                font-size: 16px;
+            }
+
+            .review-questions p {
+                font-size: 16px;
+            }
+
+            .footer-note {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 星空背景容器 -->
+    <div class="starry-bg" id="starry-bg">
+        <div class="nebula"></div>
+        <div class="nebula"></div>
+        <div class="shooting-star"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 返回主页链接 -->
+        <a href="https://johnchen-spc.github.io/14-days-challenge-Movement-people/" class="home-link" onclick="goHome(event)">
+            <i class="fas fa-arrow-left"></i> 返回14天挑战主页
+        </a>
+
+        <!-- 页面头部 - Day13 -->
+        <div class="header">
+            <h1 class="page-title">Day13 · 靠近理想自我（冥想版）</h1>
+            <p class="page-subtitle">对照理想自我 · 执行关键行动 · 冥想锚定执行力</p>
+        </div>
+
+        <!-- 视频核心区域（保留容器，可自行替换视频地址） -->
+        <div class="video-wrapper">
+            <div class="video-container">
+                <iframe 
+                    src="https://player.xinpianchang.com/?aid=13560299&amp;mid=DA0XwZA29Zo7droB" 
+                    allowfullscreen="" 
+                    allow="fullscreen" 
+                    frameborder="0" 
+                    style="border: medium;"
+                ></iframe>
+            </div>
+        </div>
+
+        <!-- 任务说明区域 - Day13 -->
+        <div class="task-description">
+            <h3>📋 Day13 任务说明</h3>
+            
+            <div class="core-intro">
+                “回想你Day1立下的理想自我，今天你必须问自己：我已经成为那个人了吗？如果没有，今天要做的，就是迈向他的关键行动。”
+            </div>
+
+            <!-- Task 1 对照理想自我 -->
+            <h4>📌 1️⃣ 对照理想自我</h4>
+            <div class="task-card">
+                <div class="task-title">目标：复盘与理想自我的差距，明确前进方向</div>
+                <p style="margin-bottom: 15px;"><strong>回想 Day1 立下的理想自我，诚实记录以下内容：</strong></p>
+                <div class="form-section">
+                    <p>已经靠近的点：<span class="fill-blank short-input"></span></p>
+                    <p>还需努力的点：<span class="fill-blank short-input"></span></p>
+                </div>
+            </div>
+
+            <!-- Task 2 今日最关键行动 -->
+            <h4>📌 2️⃣ 今日最关键行动</h4>
+            <div class="task-card">
+                <div class="task-title">目标：锁定1-3件核心行动，用执行力靠近理想自我</div>
+                <p style="margin-bottom: 15px;"><strong>选 1–3 件能直接靠近理想自我的任务，必须完成</strong></p>
+                <p style="margin-bottom: 15px; color: var(--text-secondary);">例如：训练、学习、习惯打卡、项目推进、社交行动</p>
+                <div class="form-section">
+                    <p>行动1：<span class="fill-blank short-input"></span></p>
+                    <p>行动2：<span class="fill-blank short-input"></span></p>
+                    <p>行动3：<span class="fill-blank short-input"></span></p>
+                </div>
+            </div>
+
+            <!-- Task 3 感知大脑冥想训练 -->
+            <h4>🧘 3️⃣ 今日运动：感知自己的大脑（10分钟）</h4>
+            <div class="task-card">
+                <div class="task-title">目标：通过冥想锚定执行力，连接理想自我与现实行动</div>
+                <div class="meditation-steps">
+                    <strong>冥想步骤（请严格按流程完成）</strong>
+                    <ol>
+                        <li>
+                            准备姿势
+                            <ul>
+                                <li>安静坐下或站立，闭眼，三次深呼吸。</li>
+                            </ul>
+                        </li>
+                        <li>
+                            身体感知
+                            <ul>
+                                <li>感受双脚稳扎地面的支撑感</li>
+                                <li>感受呼吸时胸腔的自然起伏</li>
+                                <li>感受手臂与肩膀放松但随时可行动的状态</li>
+                            </ul>
+                            <div class="target-note">目标：觉察身体作为行动工具的现实存在，不评判不强加形象。</div>
+                        </li>
+                        <li>
+                            聚焦“理想行动者”状态
+                            <ul>
+                                <li>回想一个你高效、专注、克服挑战的真实时刻</li>
+                                <li>脑中浮现今日要完成的关键任务</li>
+                                <li>想象自己一步步执行它的场景，细节越具体越好</li>
+                            </ul>
+                            <div class="target-note">关键：关联你已有的成功体验，而非虚构形象。</div>
+                        </li>
+                        <li>
+                            呼吸锚定执行力
+                            <ul>
+                                <li>吸气时默念：“聚焦”</li>
+                                <li>呼气时默念：“执行”</li>
+                            </ul>
+                            <div class="target-note">重复5次，将注意力锁定在“行动”而非“成为谁”。</div>
+                        </li>
+                        <li>
+                            收尾确认
+                            <ul>
+                                <li>双手轻轻握拳再松开，感受力量收放</li>
+                                <li>对自己说：“我的专注和行动力，就是推动改变的核心。”</li>
+                                <li>睁眼</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Task 4 反思问题 -->
+            <h4>🤔 4️⃣ 反思问题</h4>
+            <div class="task-card">
+                <div class="task-title">目标：将冥想体验转化为行动认知</div>
+                <div class="review-questions">
+                    <strong>请认真思考并回答以下问题：</strong>
+                    <p>我今天迈向理想自我的关键行动是什么？</p>
+                    <p>冥想中感受到的力量与专注，可以怎样带入现实行动？</p>
+                </div>
+            </div>
+
+            <!-- 今日原则 -->
+            <div class="principle-note">
+                <strong>⚠️ 今日原则</strong>
+                <p style="margin-top: 15px; font-weight: 500;">
+                    理想自我不是空想的标签，而是由一个个具体行动堆砌的结果。<br>
+                    冥想不是逃避现实，而是让你锚定力量，用专注的行动靠近想要的自己。<br><br>
+                    🧘 感知自我 · 聚焦行动 · 成为自己——这才是真正的成长。
+                </p>
+            </div>
+
+            <!-- 社群打卡提示 -->
+            <div class="community-note" style="margin-top: 40px; padding: 20px; background: rgba(45, 157, 92, 0.1); border-radius: 8px; border: 1px solid var(--border-green);">
+                <strong>完成后请发到社群：</strong><br><br>
+                1. 对照理想自我的复盘（已靠近/需努力的点）<br>
+                2. 今日要完成的1-3个关键行动<br>
+                3. 冥想体验与反思问题的回答<br><br>
+                今日核心：用冥想锚定执行力，用行动靠近理想自我
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <a href="#" class="btn" onclick="completeDay13(event)">完成挑战 ✅</a>
+            <a href="#" class="btn btn-secondary" onclick="goHome(event)">返回主页 ←</a>
+        </div>
+
+        <!-- 底部说明 -->
+        <div class="footer-note">
+            <p>📌 提示：对照理想自我复盘差距，完成关键行动，通过10分钟冥想锚定执行力，写下反思答案</p>
+            <p>💡 <strong>真正的理想自我，从来不是“成为谁”，而是“持续做什么”——你的每一个行动，都在塑造自己</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // 动态生成星空背景
+        function createStarryBackground() {
+            const container = document.getElementById('starry-bg');
+            const starCount = 300;
+
+            // 创建星星
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                // 随机位置
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+
+                // 随机大小
+                const size = Math.random() * 4 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                // 随机透明度
+                const opacity = Math.random() * 0.9 + 0.1;
+                star.style.opacity = opacity;
+
+                // 随机动画时长
+                const duration = Math.random() * 15 + 5;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${Math.random() * 15}s`;
+
+                container.appendChild(star);
+            }
+
+            // 定时生成流星
+            setInterval(() => {
+                const shootingStar = document.createElement('div');
+                shootingStar.classList.add('shooting-star');
+                shootingStar.style.top = `${Math.random() * 80 + 10}%`;
+                shootingStar.style.left = '-100px';
+                shootingStar.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                
+                container.appendChild(shootingStar);
+                
+                // 3秒后移除流星
+                setTimeout(() => {
+                    shootingStar.remove();
+                }, 3000);
+            }, 8000);
+        }
+
+        // 统一的返回主页函数
+        function goHome(event) {
+            if (event) event.preventDefault();
+            window.location.href = 'https://johnchen-spc.github.io/14-days-challenge-Movement-people/';
+        }
+
+        // 完成挑战按钮逻辑（Day13专属）
+        function completeDay13(event) {
+            event.preventDefault();
+            
+            const btn = event.currentTarget;
+            btn.style.transform = 'translateY(-2px) scale(0.98)';
+            
+            // 存储Day13打卡状态
+            localStorage.setItem('day13Completed', 'true');
+            
+            setTimeout(() => {
+                alert('🎉 Day 13 挑战打卡成功！\n你已完成理想自我复盘，用冥想锚定执行力，迈出了靠近理想自我的关键一步！');
+                goHome();
+            }, 300);
+        }
+
+        // 页面加载初始化
+        window.onload = function() {
+            createStarryBackground();
+            
+            // 视频加载优化
+            const videoIframe = document.querySelector('.video-container iframe');
+            videoIframe.src = videoIframe.src;
+
+            // 绑定返回按钮事件
+            document.querySelectorAll('.home-link, .btn-secondary').forEach(el => {
+                el.addEventListener('click', goHome);
+            });
+        };
+    </script>
+</body>
+</html>
